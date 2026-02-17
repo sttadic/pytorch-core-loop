@@ -1,0 +1,15 @@
+import torch
+
+def get_device():
+    return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+def tensor_demo():
+    a = torch.tensor([1.0, 2.0, 3.0])
+    print("a:", a, "device:", a.device)
+
+def autograd_demo():
+    x = torch.tensor([2.0, 3.0], requires_grad=True)
+    w = torch.tensor([0.5, -1.0], requires_grad=True)
+    loss = ((w * x).sum()) ** 2
+    loss.backward()
+    print("w.grad:", w.grad)
